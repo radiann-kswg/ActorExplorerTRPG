@@ -52,6 +52,7 @@ namespace ActorExplorer
             T("chargen-stats-label", "chargen.stats"); T("chargen-skills-label", "chargen.skills"); T("chargen-resources-label", "chargen.resources"); T("chargen-start", "chargen.start"); T("chargen-back", "chargen.back");
             T("play-send", "play.send"); T("play-save", "play.save"); T("play-title", "play.title"); T("play-diff-title", "play.difficulty"); T("play-diff-cancel", "settings.back");
             T("play-logbtn", "play.log"); T("play-sheetbtn", "play.sheet"); T("play-log-title", "play.log"); T("play-sheet-title", "play.sheet"); T("play-log-hint", "play.overlayHint"); T("play-sheet-hint", "play.sheetHint"); T("play-sheet-stats-label", "chargen.stats"); T("play-sheet-skills-label", "chargen.skills");
+            T("play-log-close", "settings.back"); T("play-sheet-close", "settings.back");
             foreach (var d in new[] { "Normal", "Hard", "Extreme" }) T("play-diff-" + d, "diff." + d);
         }
 
@@ -188,6 +189,8 @@ namespace ActorExplorer
                 var ov = root.Q(name);
                 ov.RegisterCallback<ClickEvent>(e => { if (e.target == ov) ov.style.display = DisplayStyle.None; });
             }
+            root.Q<Button>("play-log-close").clicked += () => ToggleOverlay("play-log-panel");
+            root.Q<Button>("play-sheet-close").clicked += () => ToggleOverlay("play-sheet-panel");
             root.Q("play-window").RegisterCallback<ClickEvent>(_ => SkipTyping());
             root.Q("play-stage").RegisterCallback<ClickEvent>(_ => SkipTyping());
             root.Q("play").RegisterCallback<KeyDownEvent>(e => { if (e.keyCode == KeyCode.Escape) CloseOverlays(); }, TrickleDown.TrickleDown);
@@ -320,6 +323,7 @@ namespace ActorExplorer
             var plate = root.Q<Label>("play-speaker");
             plate.text = speaker; plate.style.display = string.IsNullOrEmpty(speaker) ? DisplayStyle.None : DisplayStyle.Flex;
             root.Q<Label>("play-msg").text = text;
+            root.Q<ScrollView>("play-message-scroll").scrollOffset = Vector2.zero;
         }
 
         /// エンジンの出来事を和文化して、判定カード（一時表示）とログの両方に出す。

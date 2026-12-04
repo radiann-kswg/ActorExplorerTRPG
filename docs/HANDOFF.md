@@ -1,8 +1,16 @@
-# ActorExplorerTRPG 引き継ぎ書（2026-09-11 セッション 2 末・2026-11-28 フォント追記）
+# ActorExplorerTRPG 引き継ぎ書（2026-12-04 更新）
 
 次のセッション以降で作業する人（人間でもエージェントでも）が、このファイルと `docs/REQUIREMENTS.md` だけ読めば続きに入れることを目的にする。仕様の正本は `docs/REQUIREMENTS.md`、ここは「現状」「初回プレイで見つかった改善点」「次にやる順番」。
 
-## 1. 現状（MVP 完了・`develop`・push 済み）
+## 1. 現状
+
+2026-12-04 に画面を古い本の意匠へ見直した。長い GM 本文は `play-message-scroll`、キャラクター作成の長い技能一覧は `chargen-sheet` で縦にスクロールできる。ログとシートに「戻る」を設けた。配色変数、表紙画像、画面ごとの意匠は [要件定義 §6](REQUIREMENTS.md#62-配色と画面の役割) を参照。
+
+画面を確認するには `Main.unity` を Play し、タイトルから設定とキャラクター作成を開く。会話欄、判定カード、ログは `Tools > ActorExplorer > UI Preview (Play mode)` で API キーを使わずに確認できる。シートの技能やリソース値を確認する場合は、PC のいるセッションを開く。日英のラベル、キーボードフォーカス、長文と技能一覧のスクロールも確認する。
+
+Unity 6000.3.23f1 で日本語の画面を確認し、`docs/images/` の 5 枚を 1920 × 1080 の Game View で撮り直した。API キーを使わずに手動判定、ログとシートの開閉、長い会話のスクロールと次の文章で先頭に戻る動作を確認した。EditMode テストは 36 件成功。
+
+### MVP 完了時の履歴
 
 | コミット | 内容 |
 | --- | --- |
@@ -18,8 +26,8 @@
 | `fa7318c` `ba28bbf` `7a3672e` | CoplayDev MCP の依存（開発用）、README を公開向けに整備、Claude Code の自動コードレビュー（CI） |
 | `47f72b8` | 判定カード・ログの数値行と結果行をでんきチップ（`x8y12pxDenkiChip` v1.100）へ。会話・本文はマルモニカのまま（2026-11-28） |
 
-- ライブ確認済み: OpenAI `gpt-4.1-mini` で導入描写 → `request_check` → 失敗を踏まえた描写（`Tools > ActorExplorer > GM Smoke Test`）。User が実プレイも 1 回実施。
-- Windows ビルド: `Build/Windows/ActorExplorerTRPG.exe`（git 管理外）。
+- 過去のライブ確認では、OpenAI `gpt-4.1-mini` で導入描写、`request_check`、失敗を踏まえた描写が通った（`Tools > ActorExplorer > GM Smoke Test`）。利用者による実プレイも 1 回実施。
+- MVP の Windows ビルド先は `Build/Windows/ActorExplorerTRPG.exe`（git 管理外）。
 - テスト: `Tools > ActorExplorer > Run EditMode Tests` → `Temp/ae-test-results.txt`。
 
 ### コードの地図
@@ -36,8 +44,8 @@ Assets/ActorExplorer/
   AI/LlmClient.cs   OpenAI 互換 chat/completions を 1 クラス。リクエスト手組み、レスポンス JsonUtility
   AI/GmLoop.cs      SaveData（=セッション状態、Save/Load）、system prompt、tools JSON、Step ループ、RunTool
   UI/App.cs         4 画面の配線。文字送りは Update() でキュー消化
-  UI/Main.uxml/.uss  画面定義。PanelSettings.asset + DefaultRuntimeTheme.tss
-  Editor/GitTools.cs / TestRunnerMenu.cs / DevTools.cs（Settings 窓・GM Smoke Test）
+  UI/Main.uxml/.uss  画面定義。CoverArt.png（表紙絵）、PanelSettings.asset + DefaultRuntimeTheme.tss
+  Editor/GitTools.cs / TestRunnerMenu.cs / DevTools.cs（Settings 窓・GM Smoke Test・UI Preview）
   Tests/CoreTests.cs / AiTests.cs
 Assets/StreamingAssets/ActorExplorer/  rulesets/sample-d100.json  scenarios/sample-01.json  strings.json
 ```
@@ -71,8 +79,6 @@ Assets/StreamingAssets/ActorExplorer/  rulesets/sample-d100.json  scenarios/samp
 
 - 実プレイでの判定分布はまだ本格的に計測していない。初期値見直し（観察 25→30 等）は User が 1〜2 回遊んでから。sample-02 のスモーク（万能型・主要技能に社会系が入らなかった回）では sense 20 / command 15 で 3 回中 3 回失敗、APP 70 は成功。**社会系（統括・感性・整理整頓・雑学）の初期値を戦闘系並みに上げる案（§HANDOFF v1 2.2-5）は有力**。
 - 立ち絵・背景は空スロット（`play-background` / `play-portrait-0..2`、USS `.background` `.portrait`）。`set_scene` ツールと `images` の段階拡張は REQUIREMENTS §8。
-- 文字送りは 1 窓のみ。GM 本文が 6 行を超えると窓からはみ出す（`.msg` は overflow hidden）。プロンプトの「a few paragraphs」で概ね収まるが、長文対策（ページ送り▼）はダイス演出フェーズで。
-- キャラ作成の技能グリッドはスクロールしない（15 技能で収まる前提）。技能が増えるルールセットでは要対応。
 - Unity Editor が非フォーカスだと Game view が描画されず `ScreenCapture` が出ない。RunCommand で `Application.runInBackground = true` にしてから撮る。
 - **device_commit_files の罠**: 同じ staged パスを使い回すと古い内容が書かれることがあった（DevTools.cs で 1 回発生）。書いた後に SHA を Unity 側で照合するか、別パス名で書く。
 
@@ -84,7 +90,7 @@ Assets/StreamingAssets/ActorExplorer/  rulesets/sample-d100.json  scenarios/samp
 | I | 実プレイ計測とバランス調整 | User が sample-01 / sample-02 を各 1 回。失敗率が目安（一般 60〜75%・専門 40〜60%）から外れたら `init` を JSON で調整 |
 | J | 背景・立ち絵の `set_scene` | REQUIREMENTS §8。画像は `StreamingAssets` から `Texture2D` 読み込み → `style.backgroundImage` |
 | K | 対抗判定 `request_opposed` | NPC を Actor として GM ノートに置く形（§2.5-2） |
-| L | 長文のページ送り／ログの見た目 | メッセージ窓の▼と、ログの GM/プレイヤーの名札 |
+| L | 長文のページ送り／ログの話者表示 | メッセージ窓の▼と、ログの GM/プレイヤーの名札 |
 
 ## 4. 運用メモ（次セッションで踏まないために）
 

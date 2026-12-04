@@ -3,17 +3,25 @@
   <ui:VisualElement name="root" class="root">
 
     <!-- タイトル -->
-    <ui:VisualElement name="title" class="screen center">
-      <ui:Label name="title-label" class="h1 title-logo hud" />
-      <ui:Button name="title-new" class="menu-btn" />
-      <ui:Button name="title-continue" class="menu-btn" />
-      <ui:Button name="title-settings" class="menu-btn" />
-      <ui:Button name="title-quit" class="menu-btn" />
+    <ui:VisualElement name="title" class="screen title">
+      <ui:VisualElement class="cover row grow">
+        <ui:VisualElement class="cover-menu grow">
+          <ui:VisualElement class="cover-rule" picking-mode="Ignore" />
+          <ui:Label name="title-label" class="title-logo hud" />
+          <ui:Button name="title-new" class="menu-btn primary" />
+          <ui:Button name="title-continue" class="menu-btn" />
+          <ui:Button name="title-settings" class="menu-btn" />
+          <ui:Button name="title-quit" class="menu-btn" />
+        </ui:VisualElement>
+        <ui:VisualElement class="cover-art-frame" picking-mode="Ignore">
+          <ui:VisualElement class="cover-art grow" picking-mode="Ignore" />
+        </ui:VisualElement>
+      </ui:VisualElement>
     </ui:VisualElement>
 
     <!-- 設定 -->
-    <ui:VisualElement name="settings" class="screen">
-      <ui:VisualElement class="row vcenter">
+    <ui:VisualElement name="settings" class="screen settings">
+      <ui:VisualElement class="row vcenter toolbar">
         <ui:Label name="settings-title" class="plate" />
       </ui:VisualElement>
       <ui:VisualElement class="frame settings-box">
@@ -26,29 +34,29 @@
         <ui:FloatField name="settings-typeSpeed" />
       </ui:VisualElement>
       <ui:VisualElement class="row vcenter">
-        <ui:Button name="settings-back" />
+        <ui:Button name="settings-back" class="primary" />
       </ui:VisualElement>
     </ui:VisualElement>
 
     <!-- キャラ作成 -->
     <ui:VisualElement name="chargen" class="screen">
-      <ui:VisualElement class="row vcenter">
+      <ui:VisualElement class="row vcenter toolbar">
         <ui:Label name="chargen-title" class="plate" />
         <ui:VisualElement class="grow" />
         <ui:Label name="chargen-scenario-label" class="muted" />
         <ui:DropdownField name="chargen-scenario" class="wide" />
       </ui:VisualElement>
       <ui:VisualElement class="row grow">
-        <ui:VisualElement class="col side">
+        <ui:VisualElement class="side frame">
           <ui:ScrollView name="chargen-actors" class="grow" />
           <ui:Button name="chargen-add" />
           <ui:Button name="chargen-remove" />
         </ui:VisualElement>
-        <ui:VisualElement name="chargen-sheet" class="col grow frame">
+        <ui:ScrollView name="chargen-sheet" class="grow paper chargen-sheet" mode="Vertical" horizontal-scroller-visibility="Hidden">
           <ui:VisualElement class="row vcenter">
             <ui:TextField name="chargen-name" class="grow" />
             <ui:Button name="chargen-random" />
-            <ui:DropdownField name="chargen-profile" class="wide" />
+            <ui:DropdownField name="chargen-profile" class="profile-dd" />
           </ui:VisualElement>
           <ui:Label name="chargen-stats-label" class="h2" />
           <ui:VisualElement name="chargen-stats" class="grid" />
@@ -59,9 +67,9 @@
             <ui:Label name="chargen-budget" class="muted budget" />
           </ui:VisualElement>
           <ui:VisualElement name="chargen-skills" class="grid" />
-        </ui:VisualElement>
+        </ui:ScrollView>
       </ui:VisualElement>
-      <ui:VisualElement class="row vcenter">
+      <ui:VisualElement class="row vcenter footer">
         <ui:Button name="chargen-back" />
         <ui:VisualElement class="grow" />
         <ui:Button name="chargen-start" class="primary" />
@@ -70,41 +78,65 @@
 
     <!-- プレイ -->
     <ui:VisualElement name="play" class="screen play">
-      <!-- 舞台（全面）: 背景画像と立ち絵 3 枠は段階拡張用のスロット -->
+      <!-- 見開きの上に、段階拡張用の背景画像・立ち絵スロットを重ねる -->
       <ui:VisualElement name="play-stage" class="stage">
-        <ui:VisualElement name="play-background" class="background" />
-        <ui:VisualElement class="portraits">
-          <ui:VisualElement name="play-portrait-0" class="portrait" />
-          <ui:VisualElement name="play-portrait-1" class="portrait portrait-center" />
-          <ui:VisualElement name="play-portrait-2" class="portrait" />
+        <ui:VisualElement class="spread row" picking-mode="Ignore">
+          <ui:VisualElement class="spread-page spread-left grow" picking-mode="Ignore">
+            <ui:VisualElement class="folio-rule" picking-mode="Ignore" />
+            <ui:VisualElement class="folio-rule folio-medium" picking-mode="Ignore" />
+            <ui:VisualElement class="folio-rule" picking-mode="Ignore" />
+            <ui:VisualElement class="folio-rule folio-short" picking-mode="Ignore" />
+          </ui:VisualElement>
+          <ui:VisualElement class="spread-page spread-right grow" picking-mode="Ignore">
+            <ui:VisualElement class="folio-mark" picking-mode="Ignore">
+              <ui:VisualElement class="folio-mark-center" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="folio-rule folio-medium" picking-mode="Ignore" />
+            <ui:VisualElement class="folio-rule folio-short" picking-mode="Ignore" />
+          </ui:VisualElement>
+          <ui:VisualElement class="spread-ribbon" picking-mode="Ignore" />
         </ui:VisualElement>
-        <ui:VisualElement class="stage-shade" />
+        <ui:VisualElement name="play-background" class="background" picking-mode="Ignore" />
+        <ui:VisualElement class="portraits" picking-mode="Ignore">
+          <ui:VisualElement name="play-portrait-0" class="portrait" picking-mode="Ignore" />
+          <ui:VisualElement name="play-portrait-1" class="portrait portrait-center" picking-mode="Ignore" />
+          <ui:VisualElement name="play-portrait-2" class="portrait" picking-mode="Ignore" />
+        </ui:VisualElement>
       </ui:VisualElement>
 
       <!-- 上帯: シナリオ名とリソース -->
-      <ui:VisualElement class="topbar">
+      <ui:VisualElement class="topbar row">
         <ui:Label name="play-scenario" class="tag" />
-        <ui:VisualElement class="grow" />
         <ui:VisualElement name="play-res" class="row res-strip" />
       </ui:VisualElement>
 
       <!-- 判定カード（一時表示） -->
-      <ui:VisualElement name="play-check" class="check-card">
-        <ui:Label name="play-check-head" class="ev-head" />
-        <ui:Label name="play-check-roll" class="ev-roll chip" />
-        <ui:Label name="play-check-out" class="ev-out chip" />
+      <ui:VisualElement class="stage-space grow" picking-mode="Ignore">
+        <ui:VisualElement name="play-check" class="check-card paper">
+          <ui:Label name="play-check-head" class="ev-head" />
+          <ui:Label name="play-check-roll" class="ev-roll chip" />
+          <ui:Label name="play-check-out" class="ev-out chip" />
+        </ui:VisualElement>
       </ui:VisualElement>
 
       <!-- メッセージウィンドウ -->
       <ui:VisualElement name="play-window" class="window">
-        <ui:Label name="play-speaker" class="plate speaker" />
-        <ui:Label name="play-msg" class="msg" />
-        <ui:Label name="play-status" class="muted status" />
-        <ui:VisualElement class="row window-menu">
-          <ui:Button name="play-logbtn" class="mini" />
-          <ui:Button name="play-sheetbtn" class="mini" />
-          <ui:Button name="play-save" class="mini" />
-          <ui:Button name="play-title" class="mini" />
+        <ui:VisualElement class="row window-head">
+          <ui:VisualElement class="grow speaker-slot">
+            <ui:Label name="play-speaker" class="plate speaker" />
+          </ui:VisualElement>
+          <ui:VisualElement class="row window-menu">
+            <ui:Button name="play-logbtn" class="mini bookmark-tab" />
+            <ui:Button name="play-sheetbtn" class="mini bookmark-tab" />
+            <ui:Button name="play-save" class="mini" />
+            <ui:Button name="play-title" class="mini" />
+          </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="dialogue-page paper">
+          <ui:ScrollView name="play-message-scroll" class="grow" mode="Vertical" horizontal-scroller-visibility="Hidden">
+            <ui:Label name="play-msg" class="msg" />
+          </ui:ScrollView>
+          <ui:Label name="play-status" class="muted status" />
         </ui:VisualElement>
       </ui:VisualElement>
 
@@ -119,18 +151,20 @@
       <ui:VisualElement name="play-log-panel" class="overlay">
         <ui:VisualElement class="row vcenter overlay-head">
           <ui:Label name="play-log-title" class="plate" />
-          <ui:Label name="play-log-hint" class="muted" />
+          <ui:Label name="play-log-hint" class="grow muted" />
+          <ui:Button name="play-log-close" />
         </ui:VisualElement>
-        <ui:ScrollView name="play-log" class="log grow" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+        <ui:ScrollView name="play-log" class="log paper grow" mode="Vertical" horizontal-scroller-visibility="Hidden" />
       </ui:VisualElement>
 
       <!-- シート（手動判定）オーバーレイ -->
       <ui:VisualElement name="play-sheet-panel" class="overlay">
         <ui:VisualElement class="row vcenter overlay-head">
           <ui:Label name="play-sheet-title" class="plate" />
-          <ui:Label name="play-sheet-hint" class="muted" />
+          <ui:Label name="play-sheet-hint" class="grow muted" />
+          <ui:Button name="play-sheet-close" />
         </ui:VisualElement>
-        <ui:ScrollView name="play-sheet" class="grow" mode="Vertical" horizontal-scroller-visibility="Hidden">
+        <ui:ScrollView name="play-sheet" class="sheet paper grow" mode="Vertical" horizontal-scroller-visibility="Hidden">
           <ui:Label name="play-sheet-stats-label" class="h2" />
           <ui:VisualElement name="play-sheet-stats" class="grid" />
           <ui:Label name="play-sheet-skills-label" class="h2" />
