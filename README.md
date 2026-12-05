@@ -13,7 +13,7 @@
 - **数値はエンジンが正**。ダイス・判定・リソースの増減はすべて C# 側で処理し、AI は描写と「この技能で判定して」という要求（function calling）だけを出します。AI に数値を決めさせません。
 - **ルール・シナリオは JSON**。`Assets/StreamingAssets/ActorExplorer/` 以下のテキストを書き換えるだけで、能力値・技能・導出式・判定ルール・シナリオを変えられます。Unity を開かなくても編集できます。
 - **AI GM は OpenAI 互換 API なら何でも**。Claude / OpenAI / Gemini / ローカルサーバを設定画面で切り替え。API キーは端末内（PlayerPrefs）にだけ保存されます。
-- **平成中期のノベルゲーム風 UI**（UI Toolkit）。画面下のメッセージウィンドウ、判定カード、バックログ、手動判定シート。ピクセルフォント同梱。
+- **初期の家庭用ゲーム機を思わせるピクセル RPG 風 UI**（UI Toolkit）。深緑の布張りの表紙から冒険に入り、紙色のメッセージ欄で描写を読みます。栞を思わせるタブからログや判定シートを開けます。ピクセルフォント 3 書体を同梱しています。
 - 英日 2 言語（`strings.json`）。
 
 ### 画面
@@ -27,7 +27,7 @@
 | ![ログ](docs/images/log.png) | ![シート](docs/images/sheet.png) |
 
 - **キャラクター作成**: 能力値をダイスで生成し、技能ポイント（`EDU×4`）を「万能型（主要 4〜5 技能を 60〜70）」か「専門家型（3 技能を 70〜80）」で自動配分。手で書き換えても構いません。PC は複数作れます。
-- **プレイ**: 発言者（PC）を選んで行動を入力。GM が描写し、必要なときだけ判定を要求します。判定は中央のカードに「誰の何判定 → 出目／目標値 → 結果」で出て、次の送信まで残ります。上帯にリソース、右上の「ログ」で全文、「シート」で技能・能力値を押して自分で判定（結果は次の発言に添えて GM に渡ります）。「セーブ」で 1 スロット保存、タイトルの「つづきから」で再開。
+- **プレイ**では、発言者（PC）を選んで行動を入力します。GM の長い描写はメッセージ欄でスクロールできます。中央の判定カードには「誰の何判定 → 出目／目標値 → 結果」が表示されます。上帯でリソース、「ログ」で会話や判定の履歴を確認できます。「シート」から技能・能力値を選んで手動判定すると、結果が次の発言に添えられます。「セーブ」で 1 スロットに保存し、タイトルの「つづきから」で再開します。
 
 ### 動かす
 
@@ -111,7 +111,7 @@ A Unity 6 framework for solo tabletop RPG play with an AI game master, driven by
 - **The engine owns the numbers.** Dice, checks and resource changes happen in C#; the AI only narrates and asks for checks via function calling. It never decides a number.
 - **Rules and scenarios are JSON** under `Assets/StreamingAssets/ActorExplorer/`. Stats, skills, derived formulas, check rules and scenarios can be edited without opening Unity.
 - **Any OpenAI-compatible API** as the GM: Claude / OpenAI / Gemini / local servers, chosen in the in-game settings. API keys stay on your machine (PlayerPrefs).
-- **Mid-2000s Japanese visual-novel style UI** (UI Toolkit): bottom message window, check cards, backlog, a sheet for manual rolls. Pixel fonts bundled.
+- **Retro pixel RPG interface** (UI Toolkit), inspired by early consoles. Begin at a clothbound cover, read the GM's narration on parchment, and use bookmark tabs to open the log or character sheet. Three pixel fonts are bundled.
 - Japanese / English strings (`strings.json`).
 
 ### Screens
@@ -125,7 +125,7 @@ A Unity 6 framework for solo tabletop RPG play with an AI game master, driven by
 | ![Log](docs/images/log.png) | ![Sheet](docs/images/sheet.png) |
 
 - **Character creation**: stats are rolled; skill points (`EDU×4`) are auto-allocated as *Generalist* (4–5 skills at 60–70) or *Specialist* (3 skills at 70–80). Edit anything by hand. Multiple PCs are supported.
-- **Play**: pick the speaking PC and type an action. The GM narrates and requests a check only when it matters. Checks appear on a card (who / which skill → roll / target → outcome) and stay until your next message. Resources sit in the top bar; **Log** shows the full transcript, **Sheet** lets you roll a skill or stat yourself (the result is attached to your next message). **Save** writes one slot; *Continue* on the title screen resumes it.
+- During **play**, pick the speaking PC and type an action. Scroll the message window to read longer passages from the GM. The central check card shows who is rolling, which skill or stat is being tested, the roll, the target and the outcome. The top bar shows resources, and **Log** shows past dialogue and checks. Roll a skill or stat from **Sheet** and the result goes to the GM with your next message. **Save** writes to one slot, which you can resume with **Continue** on the title screen.
 
 ### Run it
 
