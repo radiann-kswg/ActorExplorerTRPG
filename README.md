@@ -102,6 +102,14 @@ docs/   REQUIREMENTS.md（仕様の正本）・HANDOFF.md（現状と次の作�
 
 - フォント 3 書体 — hicc / 患者長ひっく、[x0y0pxFreeFont](https://hicchicc.github.io/00ff/)。`Assets/ActorExplorer/Fonts/` 以下。**x12y16pxMaruMonica**（会話・本文）と **x14y24pxHeadUpDaisy**（タイトル・リソース値）は配布元の独自規約、**x8y12pxDenkiChip**（判定の数値と結果）は SIL OFL 1.1。いずれも MIT の対象外で、各フォルダの `LICENSE.txt` に従います。フォントを差し替えるときは `Tests/FontTests.cs` で「出目・目標値・成功・失敗」などの収録を確認してください。
 
+### 表紙絵の出どころ
+
+`Assets/ActorExplorer/UI/CoverArt.png` は AI 生成画像です。Codex での作業中に、OpenAI の画像生成で作りました。
+
+- PNG に埋め込まれた C2PA 情報には、生成ソフトが `ChatGPT`（`gpt-image`）、作成日時が 2026-12-04 16:51（日本時間）、署名者が OpenAI と記録されています。署名の検証はしていません。
+- 作業環境の Codex の生成画像フォルダーに、SHA-256 が一致する元画像が残っています。
+- 生成に使ったプロンプトは、このリポジトリに記録していません。
+
 ## English
 
 A Unity 6 framework for solo tabletop RPG play with an AI game master, driven by a **generic TRPG rulebook defined in JSON**. Inspired by Call of Cthulhu–style d100 systems, but keeps only the generic parts so it also works for slice-of-life, social or travel scenarios. MIT licensed — fork it as a template and rewrite the rulebook and scenarios.
@@ -199,3 +207,11 @@ docs/   REQUIREMENTS.md (spec, Japanese), HANDOFF.md (status and next steps, Jap
 ### Third-party
 
 - Three fonts by hicc ([x0y0pxFreeFont](https://hicchicc.github.io/00ff/)), under `Assets/ActorExplorer/Fonts/`: **x12y16pxMaruMonica** (dialogue, body) and **x14y24pxHeadUpDaisy** (title, resource values) under the distributor's own terms, and **x8y12pxDenkiChip** (check rolls and outcomes) under SIL OFL 1.1. None is covered by the MIT license; see each folder's `LICENSE.txt`. When swapping fonts, run `Tests/FontTests.cs` to make sure the glyphs the UI needs are present.
+
+### Cover art provenance
+
+`Assets/ActorExplorer/UI/CoverArt.png` is an AI-generated image, made with OpenAI image generation while working in Codex.
+
+- The C2PA data embedded in the PNG records `ChatGPT` (`gpt-image`) as the software, 2026-12-04 07:51 UTC as the creation time, and OpenAI as the signer. The signature has not been verified.
+- The original in the Codex generated-images folder on the development machine has the same SHA-256.
+- The prompt is not recorded in this repository.
